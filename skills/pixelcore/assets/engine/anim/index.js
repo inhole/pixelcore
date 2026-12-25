@@ -39,7 +39,8 @@
 //              ribbonDraw (sash tails, streamers, tassels) with a tone per cell from the fold's facing
 // tiny.js      drawTiny: 6–14 px figures from a few rects (crowds, far walkers, figures in a vista)
 // block.js    createBlockPerson: a simple person of upright blocks (30 px and up), 2.5 heads, snapping arm poses, for scenes
-//              whose heroes are simple things with faces: clothes, hat and hair length from one look object
+//              whose heroes are simple things with faces: clothes, hat and hair length from one look object;
+//              createBlockHand: a hand on its sleeve, large in the frame (grip, open, pinch, point), thumb and four fingers
 // readable.js  figureCheck: size per role (FIGURE_MIN_H), head share, tones, flat parts, value separation from the wall;
 //              figureViews: what a view must show, as problem lines that start with the look rule's id (view-drawn,
 //              limb-split, whole-px);

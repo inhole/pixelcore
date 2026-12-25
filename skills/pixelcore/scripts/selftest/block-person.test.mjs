@@ -1,7 +1,7 @@
 // The block person (assets/engine/anim/block.js) drawn into a plain px grid, no browser. Run: node --test scripts/selftest/block-person.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createBlockPerson } from '../../assets/engine/anim/block.js';
+import { createBlockPerson, createBlockHand } from '../../assets/engine/anim/block.js';
 
 const INK = 0x141024, X = 200, Y = 300;
 /** draw once: the px that show, and what draw() returned */
@@ -45,4 +45,30 @@ test('the look changes: clothes, hat, hair length, wash, print; a wrong name thr
 });
 test('hold: called once, between the hands, before the near hand is drawn', () => {
   for (const view of ['front', 'side']) { let n = 0; const { m } = shoot({}, 50, { view, arms: 'hold', hold: (x, y) => { n++; assert.ok(Math.abs(x - X) < 20 && y < Y - 15); } }); assert.equal(n, 1); assert.equal(m.hands.length, 2); }
+});
+
+/** one hand on its arm: its px, its box */
+function reach(S, o, x = X) {
+  const px = new Map(), hand = createBlockHand({ skin: [1, 2, 3], sleeve: [4, 5, 6], trim: 7 });
+  const m = hand.draw({ rect(a, b, w, h, c) { assert.ok([a, b, w, h].every(Number.isInteger) && w > 0 && h > 0, `whole px: ${[a, b, w, h]}`); for (let j = b; j < b + h; j++) for (let i = a; i < a + w; i++) px.set(`${i},${j}`, c); } }, x, Y, S, { arm: 60, ...o });
+  return { m, px, at: (...c) => [...px].filter(([, v]) => c.includes(v)).map(([k]) => k.split(',').map(Number)) };
+}
+test('a hand alone: thumb and fingers at every size, the arm on its own side, the box is the hand', () => {
+  for (const S of [11, 14, 24, 40, 72]) for (const pose of ['grip', 'open', 'pinch', 'point']) for (const from of ['up', 'down', 'left', 'right']) for (const thumb of [1, -1]) {
+    const { m, at } = reach(S, { pose, from, thumb }), skin = at(1, 2, 3), hz = from === 'left' || from === 'right', a = hz ? 0 : 1, name = `${S} ${pose} ${from} ${thumb}`;
+    const xs = skin.map((p) => p[0]), ys = skin.map((p) => p[1]);
+    assert.deepEqual([m.x, m.y, m.x + m.w - 1, m.y + m.h - 1], [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)], name);
+    assert.ok(at(3).length > 0, `a groove shows: ${name}`);
+    const sleeve = at(4, 5), mean = (l) => l.reduce((n, p) => n + p[a], 0) / l.length; assert.ok((from === 'up' || from === 'left' ? 1 : -1) * (mean(skin) - mean(sleeve)) > 0, `the arm comes from its edge: ${name}`);
+    const across = skin.map((p) => p[1 - a] - (hz ? Y : X)), out = -Math.min(...across) - Math.max(...across); assert.ok(out * thumb > 0, `the thumb sticks out on its side: ${name}`);
+  }
+});
+test('a hand alone: lean moves the sleeve, lift the thumb, arm 0 leaves the hand; a wrong name throws', () => {
+  const far = (o) => Math.max(...reach(30, o).at(4, 5).map((p) => p[0])); assert.ok(far({ lean: 0.5 }) > far({}) + 20);
+  assert.ok(reach(30, { from: 'down', lift: 12 }).m.y < reach(30, { from: 'down' }).m.y); assert.equal(reach(30, { arm: 0 }).at(4, 5, 7).length, 0);
+  assert.throws(() => reach(30, { pose: 'fist' }), /open, grip, point, pinch/); assert.throws(() => reach(30, { from: 'top' }), /up, down, left, right/);
+});
+test('a person gets fingers when the hand is 11 px wide, and stays plain under that', () => {
+  const groove = (H, arms) => shoot({ glove: [0x100001, 0x100002, 0x100003] }, H, { arms }).at(0x100003).length;
+  for (const arms of ['down', 'out', 'up']) { assert.equal(groove(96, arms), 0); assert.ok(groove(175, arms) > 0, arms); }
 });
