@@ -185,7 +185,7 @@ What separates a lit, material frame from a flat one; each round's differences m
 4. **A reflective surface shows what is above it**: `reflect` + `bakeReflection` of each plane + low `receive` + `gloss`; without them a liquid is a painted band.
 5. **Things touch**: `bakeOcclusion` after painting. **Light has causes**: `keyLight` sets the fields that must agree; emitters spill (`areasFromEmitters`); the rim is a lit plane (`rim: { plane: true }`); a big mass under a low key is `occ: OCC_CAST`; back walls and fronts are `occ 0`.
 6. **Painters named after things** (`cliffFace`, `buildRoof`, `heapFloor`, `createRoom`) are presets and worked examples: when one reads wrong, compose the thing from the primitives.
-7. **Figures are a body plan chosen by the body's properties, at size, acting**: `references/characters.md` (Start here; a dog §0.9; bystanders act (§6.4)); things that carry figures: `references/life.md` (painted bodies and rides §2.1).
+7. **Figures are a body plan chosen by the body's properties, at size, acting**: `references/characters.md` (Start here; a dog §0.9; a simple person beside simple heroes §0.10; bystanders act (§6.4)); things that carry figures: `references/life.md` (painted bodies and rides §2.1).
 
 ## Which reference to read
 
@@ -214,6 +214,7 @@ Look first, at the size it ships and at 4×; numbers last.
 - **Materials**: `--view albedo` is flat mid-tone with no painted light; each region at 4× reads as its material (`regions --sheet`); `--view material` shows the responses.
 - **Light**: `--view light` shows the structure by itself; `shadow`, `occlusion`, `fog` (each plane's haze share), `bloom` each show their operator; no rings or bands (`prelut` against `final`); every emitter lights something.
 - **Motion** (loop, film, game): every plane has a mover; `record.mjs … --check` reports no seam and an even cadence; whole px; a loop is byte-identical at t = 0 and t = T. Boil is read on the motion map.
+- **People**: every person enlarged (`shot.mjs … --box <name> --scale 4`), each view, pose and pose change: face whole, joints closed, feet down, no blotch (`references/checks.md` §1, "people, enlarged").
 - **Frame**: `shot.mjs … --strict` prints 0 console errors, 0 exceptions, 0 failed requests, 0 GL errors; whole-number output scale; the same seed and time give the same bytes; captured at its own size.
 
 ```sh

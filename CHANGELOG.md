@@ -3,6 +3,13 @@
 What changed for someone who uses the skill, newest version first. Versions are the `metadata.version` of
 `skills/pixelcore/SKILL.md`.
 
+## Unreleased
+
+- **A simple person made of blocks.** `createBlockPerson(look)` (`anim/block.js`, `characters.md` §0.10): 2.5 heads, dot
+  eyes, block hands, four arm poses that snap, 30 px and up, for scenes whose heroes are simple things with faces.
+  Clothes, hat (cap, beanie, helmet), hair length, a chest print and a `wash` of the scene's light come from one look
+  object. `checks.md` §1 has a new row, "people, enlarged". Test: `node --test scripts/selftest/block-person.test.mjs`.
+
 ## 0.3.0
 
 What long builds on 0.2.0 had to work round is now in the skill: a scene whose light and palette change over time,

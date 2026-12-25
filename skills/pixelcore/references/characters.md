@@ -12,7 +12,7 @@ creature is called. Heights are shares of the frame's shorter side; px numbers a
 row says otherwise. Every block below is a worked example on one subject: take the plan and the method, not the
 figure.
 **Start at §0.** It is a complete 30 px person in 20 lines (`createBiped`), then each common job as a small
-change (§0.1–§0.8); views and model sheets are §19, the page a sheet lives on §19.1, cloth and flags §20.
+change (§0.1–§0.10); views and model sheets are §19, the page a sheet lives on §19.1, cloth and flags §20.
 `createBiped` and `createQuadruped` are body plans, not characters: every look comes from their options, your ramps
 and the parts you hang on them.
 
@@ -44,6 +44,7 @@ and the parts you hang on them.
 | a flyer (take-off, flap, glide, landing) | wing rig + `loopFlight` | §16 |
 | a swarm of small things (sparks, insects, fish) | `createFlock` | §10 |
 | a tentacle, a tail, hanging strands | chains, strands, `createTentacle` | §9, §10 |
+| a simple person beside simple heroes (things with faces), 30 px and up | `createBlockPerson` | §0.10 |
 | a figure under 14 px, a crowd | `drawTiny`, `crowdMember` | §0.5 |
 | a light the figure carries (a lamp in the hand, a glowing lens) | `kind: 'spark'` on the HERO band + `createLightFollower` | §11 |
 | a long coat, a cape, a robe that hangs and sways | wave cloth panels hung from the shoulders (`pin: 'top'`) | §20 |
@@ -501,6 +502,52 @@ does not show on a 2 px limb (§0.6).
 **A figure that waits** calls `R.idle(t, amount = 1, seed = 0)` (biped) before `build()`: a breath of 3 px out to
 in, a slow weight shift (`lean`), blinks, a look; a pure function of t, not periodic (in a loop use `loopSway`,
 §0.2). Without it the standing breath is 1 px: unseen at 1×.
+
+### 0.10 A simple person made of blocks
+
+**Use it when** the heroes of the scene are simple things with faces (a bottle, a box, a wallet, a cat of three blobs)
+and a person must act beside them, at 30 px or taller. A realistic body with a cartoon face, bent knees or a thin elbow looks
+like a visitor from another film there: the plainer the person, the more natural. `createBiped` (§0) stays the choice where
+bodies are drawn with form and light; do not mix the two in one film.
+
+```js
+import { createBlockPerson, makeStyle, contactShadow, actorBox } from './engine/pixelcore.js';
+const COURIER = createBlockPerson({ top: 0x2c8c78, pants: 0x34405c, trim: 0xf0e8d8, hat: { kind: 'cap', color: 0x1c6858, trim: 0xffd850 }, wash: [0x3c58b0, 0.35] });
+const S_PERSON = makeStyle({ z: 0.38, occ: 0, mat: { unlit: true } });  // palette: buildPalette({ colors: [...COURIER.colors, ...yours] })
+// in render(r)
+contactShadow(r.fx, x, y, H * 0.5, 0.384);
+r.batch.style(S_PERSON);
+const m = COURIER.draw(r.batch, x, y, H, { view: 'side', dir: 1, arms: 'hold', step: walking ? (r.time * 2.5) % 1 : undefined, hold: (hx, hy) => drawParcel(hx, hy) });
+actorBox('courier', m.x, m.y, m.w, m.h, r.time);  // and in the scene: boxes: () => actorBoxes()
+```
+
+| look | what it changes |
+|---|---|
+| `skin` `hair` `top` `pants` `shoe` | one colour each (the shade tones are derived), or `[base, shade, deep]`; `trim`: collar, cuffs, hem |
+| `hairLen` | 0 short · 0.4 to the chin · 1 long, over the chest and down the back |
+| `hat` | `{ kind: 'cap' / 'beanie' / 'helmet', color, trim }`; it rises up to 0.08 H above H |
+| `print` | `(u, v) => colour or -1` on the chest, from H 90 (below that a face on a shirt is noise) |
+| `wash` | `[colour, amount]`: the scene's light over the whole body |
+
+**Proportions** (shares of H, built in): head 0.41 and as wide as it is high, torso 0.36, legs 0.24: 2.5 heads. **Face**: two upright
+dots far apart, a mouth of one short bar, two cheek marks; joy is two small arches and an open mouth. **Hands** are the arm's
+last block: no fingers, no fist. **Clothes** are flat colour with one shade strip on the right and a trim line; what tells
+people apart is colour, hat and hair, never the face.
+
+**Motion.** An arm has four poses (`down`, `out`, `up`, `hold`) and changes in ONE frame: hold each at least 0.15 s, and carry the change with a
+hop of the whole body (4–12 % of H, 0.3 s) and a squash `q` of 0.05 that rings out. Walking is the feet lifting in turn (`step`) while
+the body slides, 2–3 cycles a second (quick little steps). The face changes on the same frame as the arms.
+
+**Do not**
+- add an outline, elbows, knees, fingers, a neck, folds, a gradient, a white in the eye or brows;
+- tween an arm between poses, rotate the body or lean it: a turned block is no longer a block;
+- let a held thing rise more than 0.2 H over the hands in the front view: it hides the mouth. Turn to the side view instead;
+- light it with a coloured lamp under a palette: a flat face that takes a pool is cut into blotches by the palette snap. Draw it
+  `unlit`, take the mood from `wash` (night `[0x3c58b0, 0.35]`, a warm lamp `[0xc06830, 0.25]`) and put `colors` in the palette;
+  only an even day key may light it;
+- go under 30 px: the face is lost. A far figure is `drawTiny` (§0.5, 6–14 px).
+
+**Review, always:** the row "people, enlarged" of `checks.md` §1.
 
 ## 1. Size and detail first
 
