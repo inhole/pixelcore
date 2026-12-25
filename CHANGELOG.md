@@ -9,6 +9,10 @@ What changed for someone who uses the skill, newest version first. Versions are 
   eyes, block hands, four arm poses that snap, 30 px and up, for scenes whose heroes are simple things with faces.
   Clothes, hat (cap, beanie, helmet), hair length, a chest print and a `wash` of the scene's light come from one look
   object. `checks.md` §1 has a new row, "people, enlarged". Test: `node --test scripts/selftest/block-person.test.mjs`.
+- **A block hand with a thumb and fingers.** `createBlockHand(look)` (`characters.md` §0.10): one hand on its sleeve for a
+  shot where only the hand is in the frame; four poses (`grip`, `open`, `pinch`, `point`), from any edge, with a sleeve
+  that leans. A block person's own hands take the same shape from 11 px wide (H 122 and up), so a person drawn that
+  large changes; smaller ones draw as before. `glove` gives the hands their own colour.
 
 ## 0.3.0
 

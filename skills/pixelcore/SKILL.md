@@ -214,7 +214,7 @@ Look first, at the size it ships and at 4×; numbers last.
 - **Materials**: `--view albedo` is flat mid-tone with no painted light; each region at 4× reads as its material (`regions --sheet`); `--view material` shows the responses.
 - **Light**: `--view light` shows the structure by itself; `shadow`, `occlusion`, `fog` (each plane's haze share), `bloom` each show their operator; no rings or bands (`prelut` against `final`); every emitter lights something.
 - **Motion** (loop, film, game): every plane has a mover; `record.mjs … --check` reports no seam and an even cadence; whole px; a loop is byte-identical at t = 0 and t = T. Boil is read on the motion map.
-- **People**: every person enlarged (`shot.mjs … --box <name> --scale 4`), each view, pose and pose change: face whole, joints closed, feet down, no blotch (`references/checks.md` §1, "people, enlarged").
+- **People**: every person enlarged (`shot.mjs … --box <name> --scale 4`), each view, pose and pose change: face whole, joints closed, feet down, a large hand with thumb and fingers, no blotch (`references/checks.md` §1, "people, enlarged").
 - **Frame**: `shot.mjs … --strict` prints 0 console errors, 0 exceptions, 0 failed requests, 0 GL errors; whole-number output scale; the same seed and time give the same bytes; captured at its own size.
 
 ```sh

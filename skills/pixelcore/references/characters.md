@@ -45,6 +45,7 @@ and the parts you hang on them.
 | a swarm of small things (sparks, insects, fish) | `createFlock` | §10 |
 | a tentacle, a tail, hanging strands | chains, strands, `createTentacle` | §9, §10 |
 | a simple person beside simple heroes (things with faces), 30 px and up | `createBlockPerson` | §0.10 |
+| a hand and forearm alone in the frame, large (it holds, picks, presses), in the same block style | `createBlockHand` | §0.10 |
 | a figure under 14 px, a crowd | `drawTiny`, `crowdMember` | §0.5 |
 | a light the figure carries (a lamp in the hand, a glowing lens) | `kind: 'spark'` on the HERO band + `createLightFollower` | §11 |
 | a long coat, a cape, a robe that hangs and sways | wave cloth panels hung from the shoulders (`pin: 'top'`) | §20 |
@@ -531,7 +532,8 @@ actorBox('courier', m.x, m.y, m.w, m.h, r.time);  // and in the scene: boxes: ()
 
 **Proportions** (shares of H, built in): head 0.41 and as wide as it is high, torso 0.36, legs 0.24: 2.5 heads. **Face**: two upright
 dots far apart, a mouth of one short bar, two cheek marks; joy is two small arches and an open mouth. **Hands** are the arm's
-last block: no fingers, no fist. **Clothes** are flat colour with one shade strip on the right and a trim line; what tells
+last block, plain while they are small; from 11 px wide (H 122) they get a thumb and four fingers by themselves, because a plain block
+that big reads as a stick. `glove`: their colour when it is not the skin's. **Clothes** are flat colour with one shade strip on the right and a trim line; what tells
 people apart is colour, hat and hair, never the face.
 
 **Motion.** An arm has four poses (`down`, `out`, `up`, `hold`) and changes in ONE frame: hold each at least 0.15 s, and carry the change with a
@@ -539,13 +541,35 @@ hop of the whole body (4–12 % of H, 0.3 s) and a squash `q` of 0.05 that rings
 the body slides, 2–3 cycles a second (quick little steps). The face changes on the same frame as the arms.
 
 **Do not**
-- add an outline, elbows, knees, fingers, a neck, folds, a gradient, a white in the eye or brows;
+- add an outline, elbows, knees, a neck, fingers on a small hand (the kit adds them when there is room), folds, a gradient, a white in the eye or brows;
 - tween an arm between poses, rotate the body or lean it: a turned block is no longer a block;
 - let a held thing rise more than 0.2 H over the hands in the front view: it hides the mouth. Turn to the side view instead;
 - light it with a coloured lamp under a palette: a flat face that takes a pool is cut into blotches by the palette snap. Draw it
   `unlit`, take the mood from `wash` (night `[0x3c58b0, 0.35]`, a warm lamp `[0xc06830, 0.25]`) and put `colors` in the palette;
   only an even day key may light it;
 - go under 30 px: the face is lost. A far figure is `drawTiny` (§0.5, 6–14 px).
+
+**A hand alone in the frame** (it lifts a suitcase, presses a lever, picks a coin): `createBlockHand`, never a bare rectangle. A plain
+block that large is read as a pipe or a plank.
+
+```js
+const HAND = createBlockHand({ skin: 0xf4ba97, sleeve: 0x3c68b0, trim: 0xf0f0f8 });  // palette: ...HAND.colors
+drawBanknote(x, y);  // the thing first, the hand over its edge
+HAND.draw(r.batch, x, y, 36, { pose: 'grip', from: 'up', lean: 0.35 });  // S 36: the hand's width in px, 11 or more
+```
+
+| option | what it does |
+|---|---|
+| `pose` | `grip` fingers curled over a thing · `open` a flat hand, a palm that catches, a hand that reaches or waves · `pinch` thumb and index closed on a small thing · `point` one finger that presses a button or a screen |
+| `(x, y)` | the held point: under the fingers (`grip`), the finger tip (`point`), between the tips (`pinch`), the palm (`open`) |
+| `from` | the edge of the frame the arm comes from: `up` `down` `left` `right` |
+| `lean` | the sleeve's sideways run per px. An arm from above or below always leans, 0.3–0.6, towards the shoulder it belongs to |
+| `thumb` | 1 or −1: its side. Keep it off the held thing's face and inside the frame |
+| `arm` | sleeve length in px; 0 = the hand alone, to lay over a thing that a block person holds |
+| `lift` | the thumb reaches further, in twentieths of the hand: a thumb that flicks a coin |
+
+Change the pose in ONE frame (`open` while it reaches, `grip` or `pinch` from the frame it touches). Size S from the thing it holds: about a
+fifth to a third of a banknote's width, as wide as a suitcase handle.
 
 **Review, always:** the row "people, enlarged" of `checks.md` §1.
 

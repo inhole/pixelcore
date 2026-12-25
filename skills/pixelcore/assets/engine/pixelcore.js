@@ -74,7 +74,7 @@
 //            figure (createFigure) · actors (walk, loopPath, crowd, layer placement, loop life) · flight (wings, flight
 //            paths) · gloss (glints) · shadow (contact / wall shadows) · sheet (pose sheets, actor boxes) · body
 //            (createBiped, createQuadruped) · plan (createPlan: other bodies) · keys (createKeyLoop) · cloth
-//            (createWaveCloth, ribbonDraw) · tiny (drawTiny) · block (createBlockPerson: a simple person) · readable (figureCheck, figureCheckLit on the lit frame,
+//            (createWaveCloth, ribbonDraw) · tiny (drawTiny) · block (createBlockPerson: a simple person, createBlockHand: a hand on its arm) · readable (figureCheck, figureCheckLit on the lit frame,
 //            ribbon and occlusion checks) · states (createHero: game states, a face, a cloth tail on a biped;
 //            createStateBlend, createBodyStates for any body) · motion (motionOf, motionFromSamples)
 //   ui/      ui (theme-driven kit; stampPanel / stampSlots bake lit panels) · font (bitmap fonts: exported as the
