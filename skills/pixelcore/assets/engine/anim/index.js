@@ -38,6 +38,8 @@
 // cloth.js     wave cloth: createWaveCloth / waveClothAt / waveClothDraw (flags, banners, sails, sheets), waveStrip and
 //              ribbonDraw (sash tails, streamers, tassels) with a tone per cell from the fold's facing
 // tiny.js      drawTiny: 6–14 px figures from a few rects (crowds, far walkers, figures in a vista)
+// block.js    createBlockPerson: a simple person of upright blocks (30 px and up), 2.5 heads, snapping arm poses, for scenes
+//              whose heroes are simple things with faces: clothes, hat and hair length from one look object
 // readable.js  figureCheck: size per role (FIGURE_MIN_H), head share, tones, flat parts, value separation from the wall;
 //              figureViews: what a view must show, as problem lines that start with the look rule's id (view-drawn,
 //              limb-split, whole-px);
@@ -68,6 +70,7 @@ export * from './plan.js';
 export * from './keys.js';
 export * from './cloth.js';
 export * from './tiny.js';
+export * from './block.js';
 export * from './readable.js';
 export * from './states.js';
 export * from './bodyplan.js';
